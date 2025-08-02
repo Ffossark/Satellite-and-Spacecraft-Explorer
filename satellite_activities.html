@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satellite & Spacecraft Learning Activities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c2e 0%, #1a1a4a 50%, #2d1b69 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            margin: 0 5px;
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .tab.active {
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .activity-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .activity-card h3 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .coding-challenge {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .code-editor {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border: 1px solid #333;
+        }
+        
+        .code-input {
+            width: 100%;
+            background: #2d2d2d;
+            border: none;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .run-button {
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .run-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        .output {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #00d4ff;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .satellite-tracker {
+            background: #000;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .satellite {
+            width: 20px;
+            height: 20px;
+            background: #00d4ff;
+            border-radius: 50%;
+            position: relative;
+            margin: 20px auto;
+            animation: orbit 4s infinite linear;
+        }
+        
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+        
+        .discussion-prompt {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .field-plan {
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px dashed rgba(0, 255, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .resource-link {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .resource-link:hover {
+            color: #ff00ff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Create stars background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        // Expand activity details
+        function expandActivity(activityId) {
+            const details = document.getElementById(activityId + '-details');
+            if (details.style.display === 'none' || details.style.display === '') {
+                details.style.display = 'block';
+                details.style.animation = 'fadeIn 0.5s ease';
+            } else {
+                details.style.display = 'none';
+            }
+        }
+        
+        // Coding challenge functionality
+        function runSatelliteCode() {
+            const code = document.getElementById('codeInput').value;
+            const output = document.getElementById('codeOutput');
+            
+            try {
+                // Simple evaluation for beginner-friendly satellite coding
+                let result = '';
+                
+                if (code.includes('satellite_speed')) {
+                    result += 'Calculating satellite orbital speed...\n';
+                    result += 'ISS Speed: ~27,600 km/h (7.66 km/s)\n';
+                }
+                
+                if (code.includes('orbital_period')) {
+                    result += 'Calculating orbital period...\n';
+                    result += 'ISS Orbital Period: ~93 minutes\n';
+                }
+                
+                if (code.includes('altitude')) {
+                    result += 'ISS Altitude: ~408 km above Earth\n';
+                }
+                
+                if (code.includes('console.log') || code.includes('print')) {
+                    // Execute simple console.log statements
+                    const logMatches = code.match(/console\.log\(['"`]([^'"`]+)['"`]\)/g);
+                    if (logMatches) {
+                        logMatches.forEach(match => {
+                            const message = match.match(/['"`]([^'"`]+)['"`]/)[1];
+                            result += message + '\n';
+                        });
+                    }
+                }
+                
+                if (result === '') {
+                    result = 'Try adding some satellite calculations or console.log statements!';
+                }
+                
+                output.innerHTML = result;
+                output.style.color = '#00ff00';
+            } catch (error) {
+                output.innerHTML = 'Error: ' + error.message;
+                output.style.color = '#ff6b6b';
+            }
+        }
+        
+        // Initialize when page loads
+        window.onload = function() {
+            createStars();
+        };
+    </script>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🛰️ Satellite & Spacecraft Explorer 🚀</h1>
+            <p>Discover how satellites collect data and explore our universe!</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('activities')">Activities</button>
+            <button class="tab" onclick="showTab('discussion')">Discussion Board</button>
+            <button class="tab" onclick="showTab('coding')">Coding Challenge</button>
+            <button class="tab" onclick="showTab('fieldplan')">CubeSat Field Plan</button>
+        </div>
+        
+        <div id="activities" class="tab-content active">
+            <h2>🌍 Satellite Data Collection Activities</h2>
+            
+            <div class="activity-grid">
+                <div class="activity-card" onclick="expandActivity('nasa-earth')">
+                    <h3>🌎 NASA Earth Observation</h3>
+                    <p>Explore real-time Earth data from NASA satellites</p>
+                    <div id="nasa-earth-details" style="display:none; margin-top:15px;">
+                        <p><strong>Activity:</strong></p>
+                        <ul style="margin:10px 0; padding-left:20px;">
+                            <li>Visit <a href="https://earthdata.nasa.gov/worldview" class="resource-link" target="_blank">NASA Worldview</a></li>
+                            <li>Compare satellite images of your area from different seasons</li>
+                            <li>Find evidence of climate change using satellite data</li>
+                            <li>Track hurricanes, wildfires, or other natural phenomena</li>
+                        </ul>
+                        <div class="discussion-prompt">
+                            <strong>Discussion:</strong> What patterns do you notice in the Earth observation data? How might this information help scientists?
+                        </div>
+                
+                <div class="activity-card" onclick="expandActivity('jwst-comparison')">
+                    <h3>🌌 JWST vs Hubble Comparison</h3>
+                    <p>Compare images from both space telescopes</p>
+                    <div id="jwst-comparison-details" style="display:none; margin-top:15px;">
+                        <p><strong>Activity:</strong></p>
+                        <ul style="margin:10px 0; padding-left:20px;">
+                            <li>Visit <a href="https://www.nasa.gov/mission_pages/webb/main/index.html" class="resource-link" target="_blank">JWST Mission Page</a></li>
+                            <li>Find the same object photographed by both telescopes</li>
+                            <li>Compare infrared (JWST) vs visible light (Hubble) images</li>
+                            <li>Research what each telescope reveals about the object</li>
+                        </ul>
+                        <div class="discussion-prompt">
+                            <strong>Compare & Contrast:</strong> How do the different wavelengths of light reveal different information about space objects?
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="discussion" class="tab-content">
+            <h2>💬 Discussion Board Activities</h2>
+            
+            <div class="discussion-prompt">
+                <h3>🌍 Earth Observation Discussion</h3>
+                <p><strong>Prompt:</strong> After exploring NASA Earth Observation data, share one surprising discovery you made about our planet. What satellite data did you use, and what story does it tell?</p>
+                <p><strong>Follow-up questions:</strong></p>
+                <ul style="margin:10px 0; padding-left:20px;">
+                    <li>How might this data be useful for scientists or policymakers?</li>
+                    <li>What questions does this data raise for you?</li>
+                    <li>How does satellite data compare to what you can observe from the ground?</li>
+                </ul>
+            </div>
+            
+            <div class="discussion-prompt">
+                <h3>🛰️ Satellite Types & Missions</h3>
+                <p><strong>Prompt:</strong> Research one specific satellite (past or present) and become an expert on it. Share:</p>
+                <ul style="margin:10px 0; padding-left:20px;">
+                    <li>What type of satellite is it? (Communication, Earth observation, weather, scientific, etc.)</li>
+                    <li>What instruments does it carry and how do they collect data?</li>
+                    <li>What has it discovered or how has it helped humanity?</li>
+                    <li>What makes this satellite special or innovative?</li>
+                </ul>
+                <p><strong>Examples to research:</strong> Landsat series, GOES weather satellites, Hubble Space Telescope, Voyager probes, GPS satellites, Planet Labs Doves</p>
+            </div>
+            
+            <div class="discussion-prompt">
+                <h3>🔭 Hubble Birthday Reflections</h3>
+                <p><strong>Prompt:</strong> Share your Hubble birthday image and tell us:</p>
+                <ul style="margin:10px 0; padding-left:20px;">
+                    <li>What did Hubble observe on your birthday?</li>
+                    <li>What type of celestial object is it? (galaxy, nebula, star cluster, etc.)</li>
+                    <li>What's one fascinating fact you learned about this object?</li>
+                    <li>How far away is it, and what does that distance mean?</li>
+                </ul>
+                <p><strong>Bonus:</strong> Can you find a JWST image of the same or similar type of object? How do they compare?</p>
+            </div>
+            
+            <div class="discussion-prompt">
+                <h3>🌐 Satellite Tracking Challenge</h3>
+                <p><strong>Prompt:</strong> Using satellite tracking tools, plan an observation session:</p>
+                <ul style="margin:10px 0; padding-left:20px;">
+                    <li>When will the ISS next be visible from your location?</li>
+                    <li>What other satellites can you spot with the naked eye?</li>
+                    <li>How many satellites are currently orbiting Earth? (Check stuffin.space)</li>
+                    <li>What surprised you most about satellite tracking?</li>
+                </ul>
+                <p><strong>Extension:</strong> Try to photograph or sketch a satellite pass. Share your results!</p>
+            </div>
+            
+            <div class="discussion-prompt">
+                <h3>🏭 Environmental Monitoring Debate</h3>
+                <p><strong>Prompt:</strong> Using Google Earth Engine timelapse data, investigate an environmental change:</p>
+                <ul style="margin:10px 0; padding-left:20px;">
+                    <li>What location did you study and what changes did you observe?</li>
+                    <li>What might have caused these changes?</li>
+                    <li>How do satellites help us monitor environmental issues?</li>
+                    <li>What are the limitations of satellite monitoring?</li>
+                </ul>
+                <p><strong>Debate topic:</strong> Should satellite data be used to enforce environmental regulations? Why or why not?</p>
+            </div>
+        </div>
+        
+        <div id="coding" class="tab-content">
+            <h2>💻 Beginner Satellite Coding Challenge</h2>
+            
+            <div class="coding-challenge">
+                <h3>🛰️ Satellite Orbit Calculator</h3>
+                <p>Learn to calculate basic satellite orbital properties! Try the examples below or write your own code.</p>
+                
+                <div class="code-editor">
+                    <p><strong>Example challenges to try:</strong></p>
+                    <pre style="color: #61dafb; margin: 10px 0;">
+// Challenge 1: Print satellite information
+console.log("The ISS orbits Earth every 93 minutes!");
+
+// Challenge 2: Calculate satellite speed (example values)
+let satellite_speed = 27600; // km/h
+console.log("ISS Speed: " + satellite_speed + " km/h");
+
+// Challenge 3: Calculate orbital period
+let orbital_period = 93; // minutes
+console.log("ISS completes one orbit in " + orbital_period + " minutes");
+
+// Challenge 4: Calculate altitude
+let altitude = 408; // km above Earth
+console.log("ISS flies " + altitude + " km above our heads!");
+</pre>
+                </div>
+                
+                <p><strong>Your turn! Write code in the box below:</strong></p>
+                <textarea id="codeInput" class="code-input" placeholder="// Write your satellite code here!
+// Try using: satellite_speed, orbital_period, altitude, or console.log()
+
+console.log('Hello from space!');"></textarea>
+                
+                <button class="run-button" onclick="runSatelliteCode()">🚀 Run Code</button>
+                
+                <div class="output" id="codeOutput">
+                    Your output will appear here when you run your code!
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(255, 215, 0, 0.1); border-radius: 10px;">
+                    <h4>🎯 Coding Challenges:</h4>
+                    <ol style="padding-left: 20px; margin: 10px 0;">
+                        <li>Calculate how many times the ISS orbits Earth in one day</li>
+                        <li>Compare the speeds of different satellites</li>
+                        <li>Create a message that an astronaut might send from space</li>
+                        <li>Calculate how far a satellite travels in one orbit</li>
+                    </ol>
+                    <p><strong>Hint:</strong> Use console.log() to display your results!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="fieldplan" class="tab-content">
+            <h2>🛰️ CubeSat Mission Field Plan</h2>
+            
+            <div class="field-plan">
+                <h3>🎯 Design Your CubeSat Mission</h3>
+                <p>Use this framework to plan your CubeSat project. You can complete this with your provided worksheet!</p>
+                
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <h4>📋 Mission Planning Checklist:</h4>
+                    
+                    <div style="margin: 15px 0;">
+                        <h5>1. Mission Objectives</h5>
+                        <ul style="padding-left: 20px; margin: 5px 0;">
+                            <li>What scientific question will your CubeSat answer?</li>
+                            <li>What data do you need to collect?</li>
+                            <li>How will this help humanity or advance science?</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <h5>2. Instruments & Sensors</h5>
+                        <ul style="padding-left: 20px; margin: 5px 0;">
+                            <li>What instruments will you need? (cameras, spectrometers, magnetometers, etc.)</li>
+                            <li>How will these instruments collect your data?</li>
+                            <li>What wavelengths of light or other signals will you measure?</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <h5>3. Orbital Requirements</h5>
+                        <ul style="padding-left: 20px; margin: 5px 0;">
+                            <li>What altitude do you need? (LEO: 160-2000km, MEO: 2000-35,786km, GEO: 35,786km)</li>
+                            <li>Do you need a polar, equatorial, or sun-synchronous orbit?</li>
+                            <li>How long will your mission last?</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <h5>4. Data Collection & Analysis</h5>
+                        <ul style="padding-left: 20px; margin: 5px 0;">
+                            <li>How often will you collect data?</li>
+                            <li>How will you transmit data back to Earth?</li>
+                            <li>What analysis techniques will you use?</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <h5>5. Success Criteria</h5>
+                        <ul style="padding-left: 20px; margin: 5px 0;">
+                            <li>What results would make your mission successful?</li>
+                            <li>How will you know if your instruments are working correctly?</li>
+                            <li>What backup plans do you have if something goes wrong?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(0, 255, 255, 0.1); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <h4>💡 Mission Ideas to Inspire You:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 10px;">
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 8px;">
+                            <strong>🌱 Agricultural Monitor</strong>
+                            <p>Monitor crop health using multispectral imaging to help farmers optimize yields</p>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 8px;">
+                            <strong>🌊 Ocean Plastic Tracker</strong>
+                            <p>Use visual and infrared sensors to map plastic pollution in our oceans</p>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 8px;">
+                            <strong>🔥 Wildfire Early Warning</strong>
+                            <p>Detect temperature anomalies and smoke to provide early wildfire alerts</p>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 8px;">
+                            <strong>🌌 Space Weather Monitor</strong>
+                            <p>Study solar radiation and its effects on Earth's atmosphere and technology</p>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 8px;">
+                            <strong>🏙️ Urban Heat Island Study</strong>
+                            <p>Map temperature differences between urban and rural areas</p>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 8px;">
+                            <strong>📡 Radio Astronomy</strong>
+                            <p>Listen for radio signals from space objects like pulsars or Jupiter</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="alert('Great! Now complete your detailed field plan using your worksheet. Remember to think about the engineering challenges and how you\'ll overcome them!')">
+                        🚀 Ready to Complete Your Field Plan!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>    </div>
+                </div>
+                
+                <div class="activity-card" onclick="expandActivity('satellite-tracker')">
+                    <h3>📡 3D Satellite Tracking</h3>
+                    <p>Track satellites in real-time around Earth</p>
+                    <div id="satellite-tracker-details" style="display:none; margin-top:15px;">
+                        <p><strong>Resources to explore:</strong></p>
+                        <ul style="margin:10px 0; padding-left:20px;">
+                            <li><a href="https://stuffin.space" class="resource-link" target="_blank">Stuff in Space</a> - 3D satellite tracker</li>
+                            <li>N2YO Satellite tracker app</li>
+                            <li>ISS Detector app for AR satellite viewing</li>
+                        </ul>
+                        <div class="satellite-tracker">
+                            <p>Satellite Orbit Simulation</p>
+                            <div class="satellite"></div>
+                            <p style="font-size:12px; margin-top:20px;">This represents a satellite orbiting Earth!</p>
+                        </div>
+                        <div class="discussion-prompt">
+                            <strong>Challenge:</strong> Find the International Space Station and predict when it will be visible from your location tonight!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-card" onclick="expandActivity('hubble-birthday')">
+                    <h3>🔭 Hubble Birthday Images</h3>
+                    <p>See what Hubble observed on your birthday</p>
+                    <div id="hubble-birthday-details" style="display:none; margin-top:15px;">
+                        <p><strong>Activity Steps:</strong></p>
+                        <ul style="margin:10px 0; padding-left:20px;">
+                            <li>Visit <a href="https://www.nasa.gov/content/goddard/what-did-hubble-see-on-your-birthday" class="resource-link" target="_blank">Hubble Birthday Tool</a></li>
+                            <li>Enter your birthday and explore the image</li>
+                            <li>Research the object Hubble was observing</li>
+                            <li>Compare with JWST observations of similar objects</li>
+                        </ul>
+                        <div class="discussion-prompt">
+                            <strong>Reflection:</strong> How do Hubble and JWST work together to give us different views of space? What can you learn about your birthday object?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-card" onclick="expandActivity('google-earth-engine')">
+                    <h3>🗺️ Google Earth Engine</h3>
+                    <p>Analyze satellite imagery and environmental data</p>
+                    <div id="google-earth-engine-details" style="display:none; margin-top:15px;">
+                        <p><strong>Beginner Activities:</strong></p>
+                        <ul style="margin:10px 0; padding-left:20px;">
+                            <li>Explore <a href="https://earthengine.google.com/timelapse/" class="resource-link" target="_blank">Google Earth Timelapse</a></li>
+                            <li>Watch your city change over 37 years</li>
+                            <li>Track deforestation in the Amazon</li>
+                            <li>Observe urban expansion patterns</li>
+                        </ul>
+                        <div class="discussion-prompt">
+                            <strong>Analysis:</strong> What major changes do you observe in the timelapse data? How might satellites help us understand environmental changes?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-card" onclick="expandActivity('nanosats')">
+                    <h3>🛰️ NanoSats & CubeSats</h3>
+                    <p>Learn about small satellites and their missions</p>
+                    <div id="nanosats-details" style="display:none; margin-top:15px;">
+                        <p><strong>Research Topics:</strong></p>
+                        <ul style="margin:10px 0; padding-left:20px;">
+                            <li>What makes CubeSats different from traditional satellites?</li>
+                            <li>How do universities use CubeSats for research?</li>
+                            <li>Planet Labs constellation for Earth imaging</li>
+                            <li>Student-built satellite success stories</li>
+                        </ul>
+                        <div class="discussion-prompt">
+                            <strong>Design Challenge:</strong> If you could design a CubeSat mission, what would you want it to study and why?
+                        </div>
+                    </div>
+                </div>
+                
